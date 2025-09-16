@@ -1,0 +1,234 @@
+/* TOP DESTINATIONS NEW STYLES  */
+.top-destinations-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 60px 16px 40px 16px;
+  box-sizing: border-box;
+}
+
+.top-destinations-title {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 36px;
+  letter-spacing: 1px;
+}
+
+.destinations-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px 28px;
+  justify-items: center;
+}
+
+.destination-card {
+  position: relative;
+  width: 400px;
+  height: 260px;
+  border-radius: 24px;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.10);
+  display: flex;
+  align-items: flex-end;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  filter: brightness(1.15) contrast(1.15) saturate(1.2);
+}
+
+.destination-card:hover {
+  transform: translateY(-8px) scale(1.04);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+}
+
+.destination-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.15) 40%, rgba(0,0,0,0.55) 100%);
+  z-index: 1;
+}
+
+.destination-name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  z-index: 2;
+  color: #fff;
+  font-size: 1.1rem;
+  color: #757575;
+  text-align: center;
+
+.lighter-desc {
+  color: #757575 !important;
+  font-size: 1.1rem !important;
+  font-weight: 400 !important;
+}
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 1100px) {
+  .destination-card {
+    width: 46vw;
+    max-width: 400px;
+    height: 180px;
+  }
+  .destinations-grid {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 700px) {
+  .destinations-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+    justify-items: center !important;
+    padding: 0 16px !important;
+  }
+  
+  .destination-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 200px !important;
+    margin: 0 !important;
+    aspect-ratio: 16/9 !important;
+    border-radius: 18px !important;
+    overflow: hidden !important;
+  }
+  
+  .destination-card img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    border-radius: 18px !important;
+  }
+}
+
+/*  HERO SECTION  */
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-content {
+  position: absolute;
+  top: 75%;
+  left: 5%;  
+  transform: translateY(-60%);
+  text-align: left;  
+  color: white;
+}
+
+.hero-content h1 {
+  font-size: 4rem;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+
+/* Responsive hero */
+@media (max-width: 900px) {
+  .hero-section {
+    height: 70vh;
+  }
+}
+@media (max-width: 600px) {
+  .hero-section {
+    height: 50vh;
+  }
+}
+
+.top-destinations-section {
+  position: relative;
+  z-index: 3; 
+  background: #fff;
+  padding: 60px 20px;
+  margin-top: -50px; 
+  border-radius: 30px 30px 0 0;
+}
+
+.top-dest-title {
+  text-align: center;
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin-bottom: 32px;
+  letter-spacing: 1px;
+}
+
+.top-dest-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.top-dest-card {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+  aspect-ratio: 4 / 3; 
+  background: #f0f0f0;
+  cursor: pointer;
+}
+
+.top-dest-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.2);
+}
+
+.top-dest-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s, filter 0.3s;
+}
+
+.top-dest-card:hover .top-dest-img {
+  filter: brightness(1.1);
+  transform: scale(1.05);
+}
+
+.top-dest-name {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 600;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+  pointer-events: none;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .top-dest-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .top-dest-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

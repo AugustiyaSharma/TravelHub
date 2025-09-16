@@ -3,6 +3,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination, Navigation } from "swiper/modules";
 import { useNavigate } from "react-router-dom";
 import "swiper/css";
+import "swiper/css/pagination";
 
 const PackageSection = ({ title, packages }) => {
   const navigate = useNavigate();
@@ -24,13 +25,14 @@ const PackageSection = ({ title, packages }) => {
         modules={[Autoplay, Pagination, Navigation]}
         spaceBetween={16}
         slidesPerView={1}
-  autoplay={{ delay: 2000, disableOnInteraction: false, pauseOnMouseEnter: true }}
-        speed={600}
-        pagination={false}
+  autoplay={{ delay: 2000, disableOnInteraction: false, pauseOnMouseEnter: false, stopOnLastSlide: false }}
+  speed={2000}
+  pagination={isBhutan ? { clickable: true, dynamicBullets: true } : false}
         navigation={false}
   loop={true}
+  loopPreventsSliding={false}
   loopedSlides={items.length || 0}
-  loopAdditionalSlides={8}
+  loopAdditionalSlides={items.length || 0}
         slidesPerGroup={1}
         centeredSlides={false}
         slidesOffsetBefore={0}

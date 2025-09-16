@@ -3,9 +3,8 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, A11y, Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
-import "../Destinations.css"; // shared testimonials styles
+import "../Destinations.css"; 
 
-// Simple testimonial slider with orange background used across pages
 const testimonials = [
   {
     text:
@@ -77,7 +76,7 @@ const Testimonials = () => {
               slidesPerView={1}
               loop={true}
               pagination={{ clickable: true }}
-              autoplay={{ delay: 3500, disableOnInteraction: false }}
+              autoplay={{ delay: 2000, disableOnInteraction: false }}
             >
               {testimonials.map((t, i) => (
                 <SwiperSlide key={i}>

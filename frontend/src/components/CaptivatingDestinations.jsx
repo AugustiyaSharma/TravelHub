@@ -154,7 +154,7 @@ const CaptivatingDestinations = () => {
                 slidesPerView={1}
                 loop={true}
                 pagination={{ clickable: true }}
-                autoplay={{ delay: 3500, disableOnInteraction: false }}
+                autoplay={{ delay: 2000, disableOnInteraction: false }}
                 style={{ padding: "30px 0" }}
               >
                 {testimonials.map((testimonial, idx) => (

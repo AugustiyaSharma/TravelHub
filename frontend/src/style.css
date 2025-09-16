@@ -2276,10 +2276,33 @@ body, html {
 }
 
 .popular-packages-section .swiper {
-  padding: 0; /* no side padding so first/last slides aren't clipped */
+  /* add bottom padding so pagination dots have room inside the container */
+  padding: 0 0 28px 0; /* top right bottom left */
   margin: 0 auto;
   max-width: 1280px;
   overflow: hidden; /* prevent slide bleed outside container */
+}
+
+/* Place pagination visibly inside the orange section and keep it clickable */
+.popular-packages-section .swiper-horizontal>.swiper-pagination-bullets,
+.popular-packages-section .swiper-pagination-bullets.swiper-pagination-horizontal,
+.popular-packages-section .swiper-pagination-custom,
+.popular-packages-section .swiper-pagination-fraction {
+  bottom: 4px; /* a little inside the container */
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 5; /* above slides */
+  pointer-events: auto; /* ensure clicks register */
+}
+
+/* Bhutan section specific dot colors for better contrast on orange */
+.popular-packages-section .swiper-pagination-bullet {
+  background: rgba(255,255,255,0.8);
+}
+
+.popular-packages-section .swiper-pagination-bullet-active {
+  background: #ffffff;
 }
 
 .popular-packages-section .swiper-slide {

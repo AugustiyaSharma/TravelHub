@@ -1,6 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useParams, useNavigate, useLocation } from "react-router-dom";
 import { sikkimPackages, bhutanPackages, darjeelingPackages,meghalayaPackages,arunachalPackages, gangtokPackages } from "../data/tourpackages";
+import { mergeDestinations } from "../data/destinationStore";
+import { destinations as staticDestinations } from "../data/destinations";
+import { mergePackages } from "../data/packageStore";
 import PackageCard from "./PackageCard";
 import { destinations } from "../data/destinations";
 import Footer from "./Footer";
@@ -101,24 +104,24 @@ const DestinationPage = () => {
     window.scrollTo({ top, behavior: "smooth" });
   }, [activeTab]);
 
-  const dest = destinations.find((d) => d.slug === slug);
+  const dest = mergeDestinations(staticDestinations).find((d) => d.slug === slug);
 
   if (!dest) return <div style={{padding: 40}}>Destination not found.</div>;
 
   const navigate = useNavigate();
   let packages = [];
   if (dest.slug === "bhutan") {
-    packages = bhutanPackages.slice(0, 6);
+    packages = mergePackages(bhutanPackages).slice(0, 6);
   } else if (dest.slug === "darjeeling") {
-    packages = darjeelingPackages.slice(0, 6);
+    packages = mergePackages(darjeelingPackages).slice(0, 6);
   } else if (dest.slug === "meghalaya") {
-    packages = meghalayaPackages.slice(0, 6);
+    packages = mergePackages(meghalayaPackages).slice(0, 6);
   } else if (dest.slug === "arunachal" || dest.slug === "arunachal-pradesh") {
-    packages = arunachalPackages.slice(0, 6);
+    packages = mergePackages(arunachalPackages).slice(0, 6);
   } else if (dest.slug === "gangtok") {
-    packages = gangtokPackages.slice(0, 6);
+    packages = mergePackages(gangtokPackages).slice(0, 6);
   } else {
-    packages = sikkimPackages.slice(0, 6);
+    packages = mergePackages(sikkimPackages).slice(0, 6);
   }
   const bestPlaces = dest.highlights || [];
   const aboutDarjeeling = [

@@ -4,17 +4,18 @@ import Navbar from "./Navbar";
 import { FaBed, FaCar, FaBinoculars, FaUtensils, FaMapMarkerAlt, FaRegCalendarAlt } from "react-icons/fa";
 import { useParams } from "react-router-dom";
 import { sikkimPackages, bhutanPackages, darjeelingPackages, meghalayaPackages, arunachalPackages, gangtokPackages } from "../data/tourpackages";
+import { mergePackages } from "../data/packageStore";
 import FAQAccordion from "./FAQAccordion";
 import Footer from "./Footer";
 
-const allPackages = [
+const allPackages = mergePackages([
   ...sikkimPackages,
   ...bhutanPackages,
   ...darjeelingPackages,
   ...meghalayaPackages,
   ...arunachalPackages,
   ...gangtokPackages,
-];
+]);
 
 const PackagePage = () => {
 

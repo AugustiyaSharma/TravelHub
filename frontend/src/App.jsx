@@ -7,7 +7,8 @@ import CaptivatingDestinations from "./components/CaptivatingDestinations";
 import Partners from "./components/Partners";
 import WhyChoose from "./components/WhyChoose";
 import PackageSection from "./components/PackageSection";
-import { bhutanPackages, sikkimPackages } from "./data/packages";
+import { bhutanPackages as bhutanBase } from "./data/packages";
+import { mergePackages } from "./data/packageStore";
 import MergedFooter from "./components/TourGuideFooter";
 import DestinationPage from "./components/DestinationPage";
 import Destinations from "./components/Destinations";
@@ -21,6 +22,7 @@ import TermsAndConditions from "./components/TermsAndConditions";
 import PrivacyPolicy from "./components/PrivacyPolicy";
 import FaqPage from "./components/FaqPage";
 import PopularPackagesPage from "./components/PopularPackagesPage";
+import AdminPanel from "./components/AdminPanel";
 import CorporateTours from "./components/CorporateTours";
 
 const App = () => {
@@ -34,7 +36,7 @@ const App = () => {
               <Hero />
               <TopDestinations />
               <WhyChoose />
-              <PackageSection title="Popular Bhutan Tour Packages" packages={bhutanPackages} />
+              <PackageSection title="Popular Bhutan Tour Packages" packages={mergePackages(bhutanBase)} />
               <CaptivatingDestinations />
               <Partners />
               <MergedFooter />
@@ -53,6 +55,7 @@ const App = () => {
   <Route path="/faq" element={<FaqPage />} />
   <Route path="/tour-packages" element={<PopularPackagesPage />} />
   <Route path="/corporate-tours" element={<CorporateTours />} />
+  <Route path="/admin" element={<AdminPanel />} />
       </Routes>
     </div>
   );

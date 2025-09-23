@@ -31,7 +31,6 @@ const AdminPanel = () => {
   const [form, setForm] = useState(initialForm);
   const [editingSlug, setEditingSlug] = useState("");
 
-  // Destinations state
   const [destForm, setDestForm] = useState(initialDestForm);
   const [editingDestSlug, setEditingDestSlug] = useState("");
   const [userDests, setUserDests] = useState(() => readUserDestinations());
@@ -43,53 +42,42 @@ const AdminPanel = () => {
   const destinationPackages = useMemo(() => {
     const map = {};
 
-    // 1. Explicit mapping first (strongest signal)
     merged.forEach(pkg => {
       if (pkg.destinationSlug) {
         (map[pkg.destinationSlug] = map[pkg.destinationSlug] || []).push(pkg);
       }
     });
 
-    // 2. Controlled heuristic ONLY for backward legacy packages without destinationSlug.
-    // Instead of broad token intersection we define destination-specific whitelists.
     const legacy = merged.filter(p => !p.destinationSlug);
 
-    // Helper: quick includes check (case-insensitive)
     const lc = v => (v||'').toLowerCase();
 
     legacy.forEach(p => {
       const slugLC = lc(p.slug);
       const titleLC = lc(p.title);
 
-      // North Sikkim: allow packages clearly about Sikkim, but exclude Bhutan.
       if (slugLC.includes('sikkim') || titleLC.includes('sikkim')) {
         if (!titleLC.includes('bhutan') && !slugLC.includes('bhutan')) {
           (map['north-sikkim'] = map['north-sikkim'] || []).push(p);
         }
       }
-      // Gangtok: only if directly mentions gangtok (avoid capturing all sikkim generics twice)
       if ((slugLC.includes('gangtok') || titleLC.includes('gangtok')) && !titleLC.includes('bhutan')) {
         (map['gangtok'] = map['gangtok'] || []).push(p);
       }
-      // Darjeeling: must mention darjeeling
       if (slugLC.includes('darjeeling') || titleLC.includes('darjeeling')) {
         (map['darjeeling'] = map['darjeeling'] || []).push(p);
       }
-      // Bhutan: must mention bhutan explicitly
       if (slugLC.includes('bhutan') || titleLC.includes('bhutan')) {
         (map['bhutan'] = map['bhutan'] || []).push(p);
       }
-      // Meghalaya: explicit
       if (slugLC.includes('meghalaya') || titleLC.includes('meghalaya')) {
         (map['meghalaya'] = map['meghalaya'] || []).push(p);
       }
-      // Arunachal Pradesh: explicit
       if (slugLC.includes('arunachal') || titleLC.includes('arunachal')) {
         (map['arunachal-pradesh'] = map['arunachal-pradesh'] || []).push(p);
       }
     });
 
-    // 3. Deduplicate & sort
     Object.keys(map).forEach(key => {
       const seen = new Set();
       const arr = map[key];
@@ -216,7 +204,6 @@ const AdminPanel = () => {
         </div>
       </div>
 
-      {/* Conditional Package Form */}
       {showPkgForm && (
         <div className="admin-card package-form-block" id="package-form">
           <div className="card-head-row">
@@ -256,7 +243,6 @@ const AdminPanel = () => {
         </div>
       )}
 
-      {/* Destinations CRUD */}
       <div className="admin-grid dests-only" style={{ marginTop: 24 }}>
         {showDestForm && (
           <div className="admin-card dest-form-block">

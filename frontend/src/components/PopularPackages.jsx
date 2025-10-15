@@ -18,7 +18,6 @@ const PopularPackages = () => {
             <div className="package-card-overlay">
               <div className="package-card-content">
                 <div className="package-card-title">{pkg.title}</div>
-                <div className="package-card-subtitle">{pkg.subtitle}</div>
               </div>
             </div>
           </div>
@@ -34,7 +33,6 @@ const PopularPackages = () => {
           <div className="package-card-overlay">
             <div className="package-card-content">
               <div className="package-card-title">Random Mountain Tour</div>
-              <div className="package-card-subtitle">Tour Packages</div>
             </div>
           </div>
         </div>

@@ -51,7 +51,7 @@ const PackageSection = ({ title, packages }) => {
               <img src={pkg.image} alt={pkg.title} className={isBhutan ? "" : "w-full h-56 object-cover"} />
               <div className={isBhutan ? "package-card-content" : "absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/70 to-transparent p-3"}>
                 <div className={isBhutan ? "package-card-title" : "text-white font-semibold text-lg"}>{pkg.title}</div>
-                <div className={isBhutan ? "package-card-subtitle" : "text-white text-sm"}>{pkg.subtitle}</div>
+                {/* Subheading removed in cards to prevent overflow/cut text */}
               </div>
             </div>
           </SwiperSlide>

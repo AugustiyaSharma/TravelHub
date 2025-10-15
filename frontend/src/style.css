@@ -2396,19 +2396,29 @@ body, html {
 }
 
 .package-card-title {
-  font-size: 1.2rem;
-  font-weight: 600;
-  margin-bottom: 4px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 2px;
   color: #fff;
   overflow-wrap: anywhere;
   word-break: break-word;
   white-space: normal;
   display: -webkit-box;
-  line-clamp: 2;
-  -webkit-line-clamp: 2;
+  line-clamp: 3;
+  -webkit-line-clamp: 3; /* allow 3 lines before ellipsis */
   -webkit-box-orient: vertical;
   overflow: hidden;
   transition: none !important; 
+}
+
+/* In Popular Bhutan Tour Packages slider, show the full heading without truncation */
+.popular-packages-section .package-card-title {
+  display: block;               /* disable multiline clamp */
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  overflow: visible;
+  max-height: none;
+  line-height: 1.2;             /* tighter lines so long titles fit */
 }
 
 .package-card-subtitle {
@@ -2466,9 +2476,7 @@ body, html {
   min-height: 70px;
   height: auto;
   }
-  .package-card-title {
-    font-size: 1.1rem;
-  }
+  .package-card-title { font-size: 1.05rem; -webkit-line-clamp: 3; line-clamp: 3; }
 }
 
 /* Carousel dots (if using swiper or custom) */

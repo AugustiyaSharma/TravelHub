@@ -15,7 +15,7 @@ export function writeUserPackages(packages) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(packages || []));
   } catch {
-    // ignore write errors
+    
   }
 }
 
@@ -53,12 +53,10 @@ export function mergePackages(staticPackages) {
     }
   };
   (staticPackages || []).forEach(pushWithUnique);
-  // User packages override if same slug already exists (treat as edit), else add new unique.
   user.forEach(p => {
     if (!p || !p.slug) return;
     const existingIndex = result.findIndex(r => r.slug === p.slug || r.slug.startsWith(p.slug + '-v'));
     if (existingIndex >= 0) {
-      // Replace the earliest original matching slug (treat as override of base)
       const originalSlug = result[existingIndex].slug;
       result[existingIndex] = { ...result[existingIndex], ...p, slug: originalSlug };
     } else {

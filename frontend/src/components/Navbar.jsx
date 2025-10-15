@@ -43,13 +43,13 @@ const Navbar = ({ fixed = false }) => {
           <span className="hamburger-line" style={{ background: '#222' }}></span>
           <span className="hamburger-line" style={{ background: '#222' }}></span>
         </button>
-        <div className="mobile-logo">
+        <div className="mobile-logo" style={{ cursor: 'pointer' }} onClick={() => navigate('/') }>
           <img src="/logo-final.png" alt="TravelHub" style={{ height: '70px', width: 'auto', display: 'block' }} />
         </div>
       </div>
 
-      <div className="navbar-desktop-logo">
-  <img src="/logo-final.png" alt="TravelHub" style={{ height: '100px', width: 'auto', display: 'block' }} />
+      <div className="navbar-desktop-logo" style={{ cursor: 'pointer' }} onClick={() => navigate('/') }>
+        <img src="/logo-final.png" alt="TravelHub" style={{ height: '100px', width: 'auto', display: 'block' }} />
       </div>
 
       <ul className="nav-links navbar-desktop-center">

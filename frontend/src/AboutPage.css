@@ -1,11 +1,9 @@
-/* About page responsive layout */
-
 .about-grid {
   max-width: 1200px;
   margin: 40px auto;
   padding: 0 24px;
   display: grid;
-  grid-template-columns: 1.2fr 1fr; /* image left, text right */
+  grid-template-columns: 1.2fr 1fr; 
   gap: 24px;
   align-items: start;
 }
@@ -19,7 +17,7 @@
 }
 
 .about-text {
-  margin-left: 8px; /* small separation so text doesn't hug image */
+  margin-left: 8px; 
 }
 
 .about-title {

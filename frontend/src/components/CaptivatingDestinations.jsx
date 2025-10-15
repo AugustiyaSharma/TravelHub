@@ -119,9 +119,7 @@ const CaptivatingDestinations = () => {
             <p style={{ fontSize: 18, marginBottom: 24, color: "#fff" }}>
               Traveling under your own power and at your own pace, you'll connect more meaningfully with your destination and have more fun!
             </p>
-            <button style={{ background: "#111", color: "#fff", border: "none", borderRadius: 6, padding: "14px 32px", fontSize: 18, fontWeight: 500, marginBottom: 36, cursor: "pointer" }}>
-              Send Online Enquiry Now
-            </button>
+              {/* Button removed as requested */}
             <div className="info-boxes-responsive" style={{ display: "flex", gap: 24, marginTop: 16, flexWrap: "wrap" }}>
               <div style={{ background: "#fff", color: "#ff6600", borderRadius: 16, boxShadow: "0 2px 16px rgba(0,0,0,0.08)", padding: "24px 32px", minWidth: 150, textAlign: "center" }}>
                 <div style={{ fontSize: 32, marginBottom: 8 }}>📍</div>

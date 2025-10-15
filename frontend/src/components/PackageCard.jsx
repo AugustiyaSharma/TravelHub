@@ -10,7 +10,6 @@ function PackageCard({ image, title, subtitle }) {
       />
       <div className="card-overlay">
         <div className="card-title">{title}</div>
-        <div className="card-category">{subtitle}</div>
       </div>
     </div>
   );

@@ -4,6 +4,7 @@ import { arunachalPackages, gangtokPackages, meghalayaPackages, darjeelingPackag
 import { readUserPackages, upsertPackage, deletePackage, mergePackages } from "../data/packageStore";
 import { destinations as staticDestinations } from "../data/destinations";
 import { readUserDestinations, upsertDestination, deleteDestination, mergeDestinations } from "../data/destinationStore";
+import { readDestinationTabs, setTabsForDestination, removeTabsForDestination } from "../data/destinationTabs";
 import "../AdminPanel.css";
 
 const initialForm = { image: "", title: "", subtitle: "Tour Packages", slug: "", destinationSlug: "", days: "", price: "", description: "", inclusions: [], exclusions: [], faq: [], itinerary: [] };
@@ -38,6 +39,10 @@ const AdminPanel = () => {
   const [openPreview, setOpenPreview] = useState("");
   const [showPkgForm, setShowPkgForm] = useState(false);
   const [showDestForm, setShowDestForm] = useState(false);
+
+  const [editingTabsSlug, setEditingTabsSlug] = useState("");
+  const [tabsForm, setTabsForm] = useState([]);
+  const [showTabsForm, setShowTabsForm] = useState(false);
 
   const destinationPackages = useMemo(() => {
     const map = {};
@@ -182,6 +187,36 @@ const AdminPanel = () => {
     if (editingSlug === slug) clearForm();
   };
 
+  const handleEditTabs = (slug, destName) => {
+    setEditingTabsSlug(slug);
+    setTabsForm(readDestinationTabs()[slug] || [
+      { label: 'Tour Packages' },
+      { label: `About ${destName}` },
+      { label: 'Places to visit' },
+      { label: 'Exploring the Tranquil Lakes' },
+      { label: 'Monasteries' },
+      { label: 'Offbeat Places' },
+      { label: 'Full Tour Guide' },
+    ]);
+    setShowTabsForm(true);
+  };
+
+  const handleTabsFormChange = (idx, value) => {
+    setTabsForm(tabsForm.map((tab, i) => i === idx ? { ...tab, label: value } : tab));
+  };
+  const handleAddTab = () => setTabsForm([...tabsForm, { label: '' }]);
+  const handleRemoveTab = idx => setTabsForm(tabsForm.filter((_, i) => i !== idx));
+  const handleSaveTabs = () => {
+    setTabsForDestination(editingTabsSlug, tabsForm.filter(t => t.label.trim()));
+    setShowTabsForm(false);
+    setEditingTabsSlug("");
+  };
+  const handleDeleteTabs = () => {
+    removeTabsForDestination(editingTabsSlug);
+    setShowTabsForm(false);
+    setEditingTabsSlug("");
+  };
+
   if (!auth) {
     return (
       <div className="login-card admin-card">
@@ -275,9 +310,14 @@ const AdminPanel = () => {
                 onChange={(e) => { try { const v = e.target.value ? JSON.parse(e.target.value) : null; setDestForm({ ...destForm, monasteriesSection: v }); } catch {} }} />
               <textarea placeholder='Highlights JSON (e.g., [{"title":"","content":""}])' style={{ gridColumn: "1 / -1" }} value={JSON.stringify(destForm.highlights || [])}
                 onChange={(e) => { try { const v = JSON.parse(e.target.value); setDestForm({ ...destForm, highlights: Array.isArray(v) ? v : [] }); } catch {} }} />
-              <div className="form-actions">
-                <button type="submit" className="btn-primary">{editingDestSlug ? "Save" : "Add"}</button>
-                <button type="button" className="btn-tertiary" onClick={() => { setEditingDestSlug(""); setDestForm(initialDestForm); setShowDestForm(false); }}>Cancel</button>
+              <div className="form-actions" style={{ display: 'flex', justifyContent: 'flex-start', alignItems: 'center', gap: 10, position: 'relative' }}>
+                <div style={{ display: 'flex', gap: 10 }}>
+                  <button type="submit" className="btn-primary">{editingDestSlug ? "Save" : "Add"}</button>
+                  <button type="button" className="btn-tertiary" onClick={() => { setEditingDestSlug(""); setDestForm(initialDestForm); setShowDestForm(false); }}>Cancel</button>
+                </div>
+                {editingDestSlug && (
+                  <button type="button" className="btn-tertiary" style={{ position: 'absolute', right: 0 }} onClick={() => { handleEditTabs(editingDestSlug, destForm.name); setShowDestForm(false); setEditingDestSlug(""); }}>Edit Tabs</button>
+                )}
               </div>
             </form>
           </div>
@@ -299,7 +339,13 @@ const AdminPanel = () => {
                   <div className="item-sub">{d.slug}</div>
                 </div>
                 <div className="item-actions">
-                  <button className="btn-tertiary" onClick={() => { setShowDestForm(true); setEditingDestSlug(d.slug); setDestForm({ slug: d.slug || "", name: d.name || "", image: d.image || "", heroImage: d.heroImage || "", heading: d.heading || "", description: d.description || "", lakesSection: d.lakesSection || null, monasteriesSection: d.monasteriesSection || null, highlights: Array.isArray(d.highlights) ? d.highlights : [] }); setTimeout(()=> { document.querySelector('.dest-form-block')?.scrollIntoView({behavior:'smooth'}); }, 30); }}>Edit</button>
+                  <button className="btn-tertiary" onClick={e => {
+                    e.preventDefault();
+                    setShowDestForm(true);
+                    setEditingDestSlug(d.slug);
+                    setDestForm({ slug: d.slug || "", name: d.name || "", image: d.image || "", heroImage: d.heroImage || "", heading: d.heading || "", description: d.description || "", lakesSection: d.lakesSection || null, monasteriesSection: d.monasteriesSection || null, highlights: Array.isArray(d.highlights) ? d.highlights : [] });
+                    setTimeout(()=> { document.querySelector('.dest-form-block')?.scrollIntoView({behavior:'smooth'}); }, 30);
+                  }}>Edit</button>
                   <button className="btn-danger" onClick={() => { if (!window.confirm("Delete this destination?")) return; deleteDestination(d.slug); setUserDests(readUserDestinations()); if (editingDestSlug === d.slug) { setEditingDestSlug(""); setDestForm(initialDestForm); } }}>Delete</button>
                   <button className="btn-tertiary eye-btn" title="Preview Packages" onClick={()=> setOpenPreview(s => s===d.slug? "": d.slug)}>{openPreview===d.slug? 'Hide':'👁'}</button>
                 </div>
@@ -335,6 +381,33 @@ const AdminPanel = () => {
           </div>
         </div>
       </div>
+
+      {/* Tabs Edit Modal (above Destinations section) */}
+      {showTabsForm && (
+        <div style={{ position: 'fixed', left: 0, right: 0, top: 0, zIndex: 2000, display: 'flex', justifyContent: 'center', alignItems: 'flex-start', minHeight: '100vh', pointerEvents: 'none' }}>
+          <div className="admin-card tabs-form-block" style={{ marginTop: 48, pointerEvents: 'auto' }}>
+            <div className="card-head-row">
+              <h2>Edit Destination Tabs</h2>
+              <div className="item-actions">
+                <button className="btn-tertiary" onClick={() => { setShowTabsForm(false); setEditingTabsSlug(""); }}>Close</button>
+              </div>
+            </div>
+            <form className="form-grid" onSubmit={e => { e.preventDefault(); handleSaveTabs(); }}>
+              {tabsForm.map((tab, idx) => (
+                <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <input value={tab.label} onChange={e => handleTabsFormChange(idx, e.target.value)} placeholder={`Tab ${idx+1} label`} style={{ flex: 1 }} />
+                  <button type="button" className="btn-mini danger" onClick={() => handleRemoveTab(idx)} disabled={tabsForm.length <= 1}>Remove</button>
+                </div>
+              ))}
+              <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
+                <button type="button" className="btn-mini" onClick={handleAddTab}>+ Add Tab</button>
+                <button type="submit" className="btn-primary">Save</button>
+                <button type="button" className="btn-danger" onClick={handleDeleteTabs}>Delete All</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

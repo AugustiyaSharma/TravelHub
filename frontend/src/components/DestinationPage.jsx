@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { getTabsForDestination } from "../data/destinationTabs";
 import { useParams, useNavigate, useLocation } from "react-router-dom";
 import { sikkimPackages, bhutanPackages, darjeelingPackages,meghalayaPackages,arunachalPackages, gangtokPackages } from "../data/tourpackages";
 import { mergeDestinations } from "../data/destinationStore";
@@ -15,12 +16,12 @@ const DestinationPage = () => {
   const location = useLocation();
 
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [slug]);
 
   const [activeTab, setActiveTab] = useState(0);
+  const [isManualTabClick, setIsManualTabClick] = useState(false);
 
-  // Refs for in-page sections to enable smooth scroll
   const packagesRef = useRef(null);
   const aboutRef = useRef(null);
   const placesRef = useRef(null);
@@ -41,34 +42,55 @@ const DestinationPage = () => {
     }
   ), []);
 
-  // Map query param ?tab= OR hash (#lakes, #monasteries, #highlights, etc.) to the correct tab index
   useEffect(() => {
     const searchParams = new URLSearchParams(location.search);
     const tabFromQuery = (searchParams.get("tab") || "").toLowerCase();
-    // Prefer hash when present; fallback to query param; default to packages
     const hash = (location.hash || "").replace('#', '').toLowerCase();
     const key = hash || tabFromQuery;
     const tabMap = {
       packages: 0,
       about: 1,
       places: 2,
-      highlights: 2, // alias used by navbar
+      highlights: 2,
       lakes: 3,
       monasteries: 4,
       offbeat: 5,
       guide: 6,
     };
 
-    if (key in tabMap) {
+    if (key && tabMap[key] !== undefined) {
       setActiveTab(tabMap[key]);
     } else {
-      setActiveTab(0);
+      setActiveTab(0); 
     }
   }, [slug, location.search, location.hash]);
 
-  // Keep URL in sync when user switches tabs locally
   const handleTabChange = (idx) => {
     setActiveTab(idx);
+    setIsManualTabClick(true); 
+    
+    const refMap = {
+      0: packagesRef,
+      1: aboutRef,
+      2: placesRef,
+      3: lakesRef,
+      4: monasteriesRef,
+      5: offbeatRef,
+      6: guideRef,
+    };
+    const targetRef = refMap[idx];
+    
+    if (targetRef?.current) {
+      setTimeout(() => {
+        const offset = 80;
+        const el = targetRef.current;
+        if (el) {
+          const top = el.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({ top, behavior: "smooth" });
+        }
+      }, 100);
+    }
+    
     const tabKey = indexToTab[idx] || "packages";
     const anchorsMap = {
       0: 'packages',
@@ -83,7 +105,7 @@ const DestinationPage = () => {
     navigate({ pathname: location.pathname, search: `?tab=${tabKey}`, hash: `#${hash}` }, { replace: true });
   };
 
-  // Smooth scroll to the current tab's section after render
+  // scroll to the current tab's section after render
   useEffect(() => {
     const refMap = {
       0: packagesRef,
@@ -97,12 +119,19 @@ const DestinationPage = () => {
     const targetRef = refMap[activeTab];
     if (!targetRef?.current) return;
 
-    // account for fixed navbar height (approx)
-    const offset = 80;
-    const el = targetRef.current;
-    const top = el.getBoundingClientRect().top + window.pageYOffset - offset;
-    window.scrollTo({ top, behavior: "smooth" });
-  }, [activeTab]);
+    if (isManualTabClick) {
+      setTimeout(() => {
+        const offset = 80;
+        const el = targetRef.current;
+        if (el) {
+          const top = el.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({ top, behavior: "smooth" });
+        }
+      }, 100);
+      
+      setTimeout(() => setIsManualTabClick(false), 200);
+    }
+  }, [activeTab, isManualTabClick]);
 
   const dest = mergeDestinations(staticDestinations).find((d) => d.slug === slug);
 
@@ -172,29 +201,21 @@ const DestinationPage = () => {
             <h1 style={{color: '#111', fontSize: 44, fontWeight: 700, marginBottom: 16}}>{dest.heading}</h1>
             <p style={{color: '#111', fontSize: 20, fontWeight: 400}}>{dest.description}</p>
           </div>
-          {/* Right Form */}
-          <div className="destination-enquiry-form" style={{position: 'relative', zIndex: 3, minWidth: 340, maxWidth: 400, margin: '0 24px 0 0', background: '#fff', borderRadius: 16, boxShadow: '0 2px 16px rgba(0,0,0,0.08)', padding: '32px 24px', alignSelf: 'center'}}>
-            <h2 className="destination-enquiry-title">Get Instant Call Back</h2>
-            <form>
-              <input type="text" placeholder="Your Name" className="destination-enquiry-input" />
-              <input type="text" placeholder="Your Mobile Number" className="destination-enquiry-input" />
-              <input type="email" placeholder="Email Id" className="destination-enquiry-input" />
-              <input type="text" placeholder="Number Of Rooms" className="destination-enquiry-input" />
-              <input type="text" placeholder="Current Location" className="destination-enquiry-input" />
-              <button type="submit" className="destination-enquiry-btn">Send Enquiry</button>
-            </form>
-          </div>
+          // ...existing code...
         </div>
 
         {/* Tabs */}
+        {/* Dynamic Tabs from AdminPanel */}
         <div className="destination-tabs" ref={guideRef}>
-          <button className={`destination-tab-btn${activeTab === 0 ? ' active' : ''}`} onClick={() => handleTabChange(0)}>Tour Packages</button>
-          <button className={`destination-tab-btn${activeTab === 1 ? ' active' : ''}`} onClick={() => handleTabChange(1)}>About {dest.name}</button>
-          <button className={`destination-tab-btn${activeTab === 2 ? ' active' : ''}`} onClick={() => handleTabChange(2)}>Places to visit</button>
-          <button className={`destination-tab-btn${activeTab === 3 ? ' active' : ''}`} onClick={() => handleTabChange(3)}>Exploring the Tranquil Lakes</button>
-          <button className={`destination-tab-btn${activeTab === 4 ? ' active' : ''}`} onClick={() => handleTabChange(4)}>Monasteries</button>
-          <button className={`destination-tab-btn${activeTab === 5 ? ' active' : ''}`} onClick={() => handleTabChange(5)}>Offbeat Places</button>
-          <button className={`destination-tab-btn${activeTab === 6 ? ' active' : ''}`} onClick={() => handleTabChange(6)}>Full Tour Guide</button>
+          {getTabsForDestination(dest.slug, dest.name).map((tab, idx) => (
+            <button
+              key={tab.label}
+              className={`destination-tab-btn${activeTab === idx ? ' active' : ''}`}
+              onClick={() => handleTabChange(idx)}
+            >
+              {tab.label}
+            </button>
+          ))}
         </div>
       {/* Packages Section */}
       <section id="packages" ref={packagesRef} style={{ margin: '40px 0' }}>
@@ -212,7 +233,7 @@ const DestinationPage = () => {
                         navigate(`/package/${encodeURIComponent(pkg.slug)}`);
                       }}
                       style={{display: 'block', height: '100%', width: '100%', textDecoration: 'none'}}>
-                      <PackageCard image={pkg.image} title={pkg.title} subtitle={pkg.subtitle} />
+                      <PackageCard image={pkg.image} title={pkg.title} />
                     </a>
                   ) : null}
                 </div>

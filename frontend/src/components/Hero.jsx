@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
+import "../Hero.css";
 import { useNavigate, Link } from "react-router-dom";
 import { FaChevronDown, FaChevronUp } from "react-icons/fa";
 import { sikkimPackages, bhutanPackages, darjeelingPackages, meghalayaPackages, arunachalPackages, gangtokPackages } from "../data/tourpackages";
@@ -334,28 +335,100 @@ const Navbar = () => {
 
 import EnquiryForm from "./EnquiryForm";
 
+const carouselImages = [
+  "/bg.png",
+  "/destinations.png",
+  "/bhutan-final.avif",
+  "/darjeeling-final.png",
+  "/gangtok-final.avif",
+  "/sikkim-final.png"
+];
+
+
 const Hero = () => {
+  const [current, setCurrent] = useState(0);
+  const touchStartX = useRef(null);
+  const touchEndX = useRef(null);
+
+  // Auto-slide effect
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrent((prev) => (prev + 1) % carouselImages.length);
+    }, 3500); // 3.5 seconds
+    return () => clearInterval(interval);
+  }, []);
+
+  // Swipe handlers
+  const onTouchStart = (e) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+  const onTouchMove = (e) => {
+    touchEndX.current = e.touches[0].clientX;
+  };
+  const onTouchEnd = () => {
+    if (touchStartX.current !== null && touchEndX.current !== null) {
+      const diff = touchStartX.current - touchEndX.current;
+      if (diff > 50) {
+        // swipe left
+        setCurrent((prev) => (prev + 1) % carouselImages.length);
+      } else if (diff < -50) {
+        // swipe right
+        setCurrent((prev) => (prev - 1 + carouselImages.length) % carouselImages.length);
+      }
+    }
+    touchStartX.current = null;
+    touchEndX.current = null;
+  };
+
+  const nextSlide = () => setCurrent((current + 1) % carouselImages.length);
+  const prevSlide = () => setCurrent((current - 1 + carouselImages.length) % carouselImages.length);
+
   return (
     <section
       className="hero-section hero-section-overlay"
       style={{
-        backgroundImage: 'url("/bg.png")',
-        backgroundSize: "cover",
-        backgroundPosition: "center",
         width: "100%",
-  minHeight: "100vh", // allow the section to grow if content is taller (prevents clipping on mobile)
+        height: "100vh",
+        minHeight: "85vh",
+        maxHeight: "85vh",
+        overflow: "hidden",
         position: "relative",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center"
       }}
     >
-      <Navbar />
-      <div className="hero-overlay-content">
-        <div className="hero-text-overlay">
-          <h1>Plan Holiday<br />with us!</h1>
-        </div>
-        <div className="hero-enquiry-overlay">
-          <EnquiryForm />
-        </div>
+      {/* Carousel as background */}
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          width: "100%",
+          height: "100%",
+          zIndex: 1,
+          overflow: "hidden"
+        }}
+        onTouchStart={onTouchStart}
+        onTouchMove={onTouchMove}
+        onTouchEnd={onTouchEnd}
+      >
+        <img
+          src={carouselImages[current]}
+          alt="Holiday destination"
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            transition: "opacity 0.5s",
+            filter: "brightness(0.7)"
+          }}
+        />
+        <button className="carousel-btn left" style={{ position: 'absolute', left: 30, top: '50%', zIndex: 2, fontSize: 32, background: 'rgba(255,255,255,0.7)', border: 'none', borderRadius: '50%', cursor: 'pointer', transform: 'translateY(-50%)' }} onClick={prevSlide}>&lt;</button>
+        <button className="carousel-btn right" style={{ position: 'absolute', right: 30, top: '50%', zIndex: 2, fontSize: 32, background: 'rgba(255,255,255,0.7)', border: 'none', borderRadius: '50%', cursor: 'pointer', transform: 'translateY(-50%)' }} onClick={nextSlide}>&gt;</button>
       </div>
+      {/* Overlay text - left center */}
+      {/* Removed 'Plan Holiday with us!' text overlay as requested */}
     </section>
   );
 };

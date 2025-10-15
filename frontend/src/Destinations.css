@@ -88,6 +88,27 @@
 .tj-slide .name { font-weight: 600; color: #fff; }
 .tj-slide .loc { color: #ffe0b2; font-size: 15px; }
 
+/* Remove hover effects from testimonial slides */
+.tj-testimonials .swiper-slide div:hover {
+  transform: none !important;
+}
+
+/* Ensure no background effects on testimonial names and locations */
+.tj-slide .name,
+.tj-slide .loc {
+  background: none !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  outline: none !important;
+}
+
+/* Remove any potential text selection background */
+.tj-slide .name::selection,
+.tj-slide .loc::selection {
+  background: transparent !important;
+}
+
 @media (max-width: 700px) {
   .destinations-hero { height: 42vh; min-height: 300px; }
   .destinations-hero h1 { font-size: 36px; margin-left: 16px; }

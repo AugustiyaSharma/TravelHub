@@ -1,3 +1,15 @@
+/* Itinerary box: equal left and right margin */
+.package-detail-main .itinerary-day {
+  background: #fafbfc;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px #0001;
+  padding: 16px;
+  margin-bottom: 24px;
+  width: 100%;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
 @media (max-width: 700px) {
   .info-boxes-responsive {
     display: grid !important;
@@ -26,50 +38,6 @@
   }
 }
 /* Hotel category grid for mobile */
-.hotel-category-grid {
-  display: flex;
-  gap: 16px;
-  margin-top: 32px;
-  margin-bottom: 8px;
-  flex-wrap: wrap;
-}
-.hotel-category-btn {
-  display: flex;
-  align-items: center;
-  font-size: 2rem;
-  cursor: pointer;
-  border: 2px solid #ccc;
-  border-radius: 8px;
-  padding: 4px 5px;
-  transition: border 0.2s;
-  background: #fff;
-  min-width: 120px;
-  justify-content: flex-start;
-}
-.hotel-category-btn.selected {
-  border: 2px solid #FF6A1B;
-}
-.hotel-category-btn input[type="radio"] {
-  accent-color: #FF6A1B;
-  width: 24px;
-  height: 24px;
-  margin-right: 8px;
-}
-@media (max-width: 600px) {
-  .hotel-category-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    row-gap: 24px;
-    column-gap: 24px;
-    width: 100%;
-  }
-  .hotel-category-btn {
-    width: 100%;
-    min-width: 0;
-    font-size: 1.1rem;
-    justify-content: flex-start;
-  }
-}
 /* Icon row grid for better alignment */
 /* Icon row: horizontal flex on large screens, grid on small screens */
 .icon-row-scroll {
@@ -214,6 +182,9 @@
   margin-right: 20px;
   max-width: 1400px;
   margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 @media (max-width: 600px) {
@@ -253,6 +224,9 @@ footer {
   width: 100%;
   height: 420px;
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .gradient-overlay {
@@ -353,7 +327,6 @@ footer {
   .package-detail-main h2 { font-size: 1.25rem !important; }
   .package-detail-main h3 { font-size: 1.05rem !important; }
   .package-detail-main ul { font-size: 0.98rem !important; }
-  .faq-accordion-box { margin-top: 8px !important; }
   .inclusions-block { margin-top: 24px !important; }
 }
 

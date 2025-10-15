@@ -24,6 +24,7 @@ import FaqPage from "./components/FaqPage";
 import PopularPackagesPage from "./components/PopularPackagesPage";
 import AdminPanel from "./components/AdminPanel";
 import CorporateTours from "./components/CorporateTours";
+import WhatsAppChat from "./components/WhatsAppChat";
 
 const App = () => {
   return (
@@ -33,6 +34,7 @@ const App = () => {
           path="/"
           element={
             <>
+              <Navbar fixed={true} />
               <Hero />
               <TopDestinations />
               <WhyChoose />
@@ -57,6 +59,7 @@ const App = () => {
   <Route path="/corporate-tours" element={<CorporateTours />} />
   <Route path="/admin" element={<AdminPanel />} />
       </Routes>
+      <WhatsAppChat />
     </div>
   );
 };
